@@ -1,0 +1,14 @@
+﻿name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static files exist
+        run: |
+          test -f web/index.html
+          test -f admin/index.html
+          test -f config.js
