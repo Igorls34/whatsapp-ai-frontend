@@ -11,8 +11,13 @@ jobs:
   check:
     name: Validate static frontend
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - name: Validar arquivos essenciais
         run: |
@@ -22,11 +27,29 @@ jobs:
           test -f admin/index.html
           test -f admin/vendor/bootstrap.min.css
           test -f config.js
+          test -f api-base.js
+          test -f netlify.toml
+          test -f scripts/build.mjs
           test -f deploy/deploy.sh
           test -f deploy/whatsapp-ai-frontend.service
+          test -f deploy/nginx-whatsapp-ai.conf
+          test -f deploy/install-nginx-route.sh
 
-      - name: Checagem do script de deploy
-        run: bash -n deploy/deploy.sh
+      - name: Checagem dos scripts
+        run: |
+          set -e
+          bash -n deploy/deploy.sh
+          bash -n deploy/install-nginx-route.sh
+          node --check scripts/build.mjs
 
-      - name: Conferir API_BASE no config.js
-        run: grep -q 'API_BASE' config.js
+      - name: Build de produção (Netlify)
+        run: node scripts/build.mjs
+
+      - name: Validar saída dist/
+        run: |
+          set -e
+          test -f dist/index.html
+          test -f dist/api-base.js
+          test -f dist/web/index.html
+          test -f dist/admin/index.html
+          grep -q 'API_BASE' config.js

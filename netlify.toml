@@ -1,0 +1,15 @@
+[build]
+  command = "node scripts/build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # URL pública da API (ngrok -> nginx:8080 -> backend:4000).
+  # Pode ser sobrescrita em Netlify > Site settings > Environment variables.
+  API_BASE = "https://unoptimistical-claudine-commissarial.ngrok-free.dev"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
