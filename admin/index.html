@@ -245,7 +245,7 @@
           <div class="card-body d-flex flex-column align-items-center gap-3 py-4">
             <img id="wa-qr" alt="QR Code (aguardandoâ€¦)" src="" style="display:none;width:280px;height:280px;background:#fff;padding:8px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);" />
             <p id="wa-status" class="mb-0 text-muted" style="font-size:.85rem;">Consultando o estado do WhatsAppâ€¦</p>
-            <a class="btn btn-outline-primary btn-sm" href="/qr" target="_blank" rel="noopener">Abrir pÃ¡gina de QR em outra aba</a>
+            <a class="btn btn-outline-primary btn-sm" href="/qr/" target="_blank" rel="noopener">Abrir pÃ¡gina de QR em outra aba</a>
           </div>
         </div>
 
@@ -735,7 +735,7 @@
           badge.className = 'badge bg-warning text-dark';
           if (d.temQr) {
             img.style.display = 'block';
-            img.src = '/qr.png?t=' + Date.now();
+            img.src = (window.__API_BASE__ || '') + '/qr.png?t=' + Date.now();
             badge.textContent = 'QR disponÃ­vel';
             status.textContent = 'Escaneie o QR com o WhatsApp do Igor â€” atualiza sozinho.';
           } else {

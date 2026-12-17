@@ -38,7 +38,7 @@ Navegador (Netlify)
   -> backend Node 127.0.0.1:4000
 ```
 
-As rotas nginx `/api/`, `/qr` e `/qr.png` são instaladas no servidor pelo repo
+As rotas nginx `/api/` e `/qr.png` são instaladas no servidor pelo repo
 do backend:
 
 ```bash

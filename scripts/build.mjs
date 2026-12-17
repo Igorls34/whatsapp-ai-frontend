@@ -11,7 +11,7 @@ mkdirSync(out, { recursive: true });
 for (const arquivo of ['index.html', 'config.js']) {
   cpSync(path.join(root, arquivo), path.join(out, arquivo));
 }
-for (const diretorio of ['web', 'admin']) {
+for (const diretorio of ['web', 'admin', 'qr']) {
   cpSync(path.join(root, diretorio), path.join(out, diretorio), { recursive: true });
 }
 

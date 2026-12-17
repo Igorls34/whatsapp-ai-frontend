@@ -26,6 +26,7 @@ jobs:
           test -f web/index.html
           test -f admin/index.html
           test -f admin/vendor/bootstrap.min.css
+          test -f qr/index.html
           test -f config.js
           test -f api-base.js
           test -f netlify.toml
@@ -44,4 +45,5 @@ jobs:
           test -f dist/api-base.js
           test -f dist/web/index.html
           test -f dist/admin/index.html
+          test -f dist/qr/index.html
           grep -q 'API_BASE' config.js
