@@ -30,17 +30,9 @@ jobs:
           test -f api-base.js
           test -f netlify.toml
           test -f scripts/build.mjs
-          test -f deploy/deploy.sh
-          test -f deploy/whatsapp-ai-frontend.service
-          test -f deploy/nginx-whatsapp-ai.conf
-          test -f deploy/install-nginx-route.sh
 
-      - name: Checagem dos scripts
-        run: |
-          set -e
-          bash -n deploy/deploy.sh
-          bash -n deploy/install-nginx-route.sh
-          node --check scripts/build.mjs
+      - name: Checagem do build
+        run: node --check scripts/build.mjs
 
       - name: Build de produção (Netlify)
         run: node scripts/build.mjs
