@@ -46,4 +46,5 @@ jobs:
           test -f dist/web/index.html
           test -f dist/admin/index.html
           test -f dist/qr/index.html
+          cmp -s dist/index.html dist/web/index.html
           grep -q 'API_BASE' config.js

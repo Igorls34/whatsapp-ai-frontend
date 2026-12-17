@@ -15,6 +15,9 @@ for (const diretorio of ['web', 'admin', 'qr']) {
   cpSync(path.join(root, diretorio), path.join(out, diretorio), { recursive: true });
 }
 
+// A raiz do site abre o chat; /web/ continua disponível como alias.
+cpSync(path.join(root, 'web', 'index.html'), path.join(out, 'index.html'));
+
 const apiBase = String(process.env.API_BASE || '').trim().replace(/\/+$/, '');
 writeFileSync(
   path.join(out, 'api-base.js'),

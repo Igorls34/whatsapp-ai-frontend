@@ -23,9 +23,10 @@ Frontend estático (chat web + painel admin) do WhatsApp AI Agent.
 4. Publique. Um único site serve:
 
 ```text
-/        -> índice com links
+/        -> chat (mesma página de /web/)
 /web/    -> chat
 /admin/  -> painel
+/qr/     -> QR do WhatsApp
 ```
 
 ## Como a chamada chega no backend
