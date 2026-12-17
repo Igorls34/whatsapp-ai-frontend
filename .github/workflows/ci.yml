@@ -1,14 +1,32 @@
 ﻿name: CI
+
 on:
   push:
   pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   check:
+    name: Validate static frontend
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate static files exist
+
+      - name: Validar arquivos essenciais
         run: |
+          set -e
+          test -f index.html
           test -f web/index.html
           test -f admin/index.html
+          test -f admin/vendor/bootstrap.min.css
           test -f config.js
+          test -f deploy/deploy.sh
+          test -f deploy/whatsapp-ai-frontend.service
+
+      - name: Checagem do script de deploy
+        run: bash -n deploy/deploy.sh
+
+      - name: Conferir API_BASE no config.js
+        run: grep -q 'API_BASE' config.js

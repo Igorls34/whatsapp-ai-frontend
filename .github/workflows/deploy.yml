@@ -1,0 +1,39 @@
+name: Deploy Frontend
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Validar antes de publicar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          test -f index.html
+          test -f web/index.html
+          test -f admin/index.html
+          test -f config.js
+          bash -n deploy/deploy.sh
+
+  dispatch:
+    name: Solicitar deploy no homesrv
+    needs: check
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar deploy do frontend no repo do backend
+        env:
+          GH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+        run: |
+          gh api --method POST \
+            repos/Igorls34/whatsapp-ai-agent/dispatches \
+            -f event_type=deploy-frontend \
+            -f 'client_payload[source]=whatsapp-ai-frontend' \
+            -f 'client_payload[sha]=${{ github.sha }}'
