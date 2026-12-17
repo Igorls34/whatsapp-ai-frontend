@@ -5,7 +5,7 @@
   <script src="/config.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Assistente Virtual â€” Igor Dev</title>
+  <title>Assistente Virtual — Igor Dev</title>
   <style>
     :root {
       --bg: #050505;
@@ -145,23 +145,23 @@
 <body>
   <div class="chat">
     <header>
-      <div class="avatar">ðŸ¤–</div>
+      <div class="avatar">🤖</div>
       <div>
-        <div class="titulo">Assistente Virtual Â· Igor Dev</div>
-        <div class="status"><span class="dot"></span><span id="sttxt">conectandoâ€¦</span></div>
+        <div class="titulo">Assistente Virtual · Igor Dev</div>
+        <div class="status"><span class="dot"></span><span id="sttxt">conectando…</span></div>
       </div>
     </header>
 
     <main id="msgs"></main>
 
     <div class="bar">
-      <input id="inp" type="text" placeholder="Digite sua mensagemâ€¦" autocomplete="off" maxlength="2000" />
-      <button id="send" title="Enviar">âž¤</button>
+      <input id="inp" type="text" placeholder="Digite sua mensagem…" autocomplete="off" maxlength="2000" />
+      <button id="send" title="Enviar">➤</button>
     </div>
 
-    <div class="blocked-banner" id="blocked" hidden>ðŸ”’ Chat indisponÃ­vel no momento. Tente novamente mais tarde.</div>
+    <div class="blocked-banner" id="blocked" hidden>🔒 Chat indisponível no momento. Tente novamente mais tarde.</div>
 
-    <footer>ðŸ’¬ Este Ã© o outro lado do bot que atende no WhatsApp do Igor Dev.</footer>
+    <footer>💬 Este é o outro lado do bot que atende no WhatsApp do Igor Dev.</footer>
   </div>
 
   <script>
@@ -177,8 +177,8 @@
       blockedEl.hidden = false;
       inp.disabled = true;
       send.disabled = true;
-      inp.placeholder = 'Chat indisponÃ­vel';
-      sttxt.textContent = 'indisponÃ­vel';
+      inp.placeholder = 'Chat indisponível';
+      sttxt.textContent = 'indisponível';
     }
 
     function addMsg(texto, quem = 'bot') {
@@ -207,13 +207,13 @@
         localStorage.setItem('web_chat_session', sessionId);
         if (data.indisponivel) {
           setIndisponivel();
-          addMsg('Este chat ficou indisponÃ­vel no momento. Tente novamente mais tarde. ðŸ”’', 'bot');
+          addMsg('Este chat ficou indisponível no momento. Tente novamente mais tarde. 🔒', 'bot');
           return;
         }
         sttxt.textContent = 'online';
       } catch (_) {
         sttxt.textContent = 'offline';
-        addMsg('Estou com instabilidade agora ðŸ˜…. Tente de novo em instantes.', 'bot');
+        addMsg('Estou com instabilidade agora 😅. Tente de novo em instantes.', 'bot');
       }
     }
 
@@ -224,7 +224,7 @@
       inp.value = '';
       addMsg(texto, 'user');
 
-      const typing = addMsg('digitandoâ€¦', 'bot typing');
+      const typing = addMsg('digitando…', 'bot typing');
       send.disabled = true;
       try {
         const res = await fetch('/api/chat', {
@@ -237,13 +237,13 @@
         if (!res.ok) throw new Error(data.erro || 'Falha na resposta');
         if (data.indisponivel) {
           setIndisponivel();
-          addMsg('Este chat ficou indisponÃ­vel no momento. Tente novamente mais tarde. ðŸ”’', 'bot');
+          addMsg('Este chat ficou indisponível no momento. Tente novamente mais tarde. 🔒', 'bot');
           return;
         }
         addPartes(data.reply);
       } catch (err) {
         typing.remove();
-        addMsg(err.message || 'NÃ£o consegui responder agora ðŸ˜…', 'bot');
+        addMsg(err.message || 'Não consegui responder agora 😅', 'bot');
       } finally {
         send.disabled = false;
         inp.focus();

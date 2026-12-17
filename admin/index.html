@@ -5,7 +5,7 @@
   <script src="/config.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel do Igor â€” ServiÃ§os e Agenda</title>
+  <title>Painel do Igor — Serviços e Agenda</title>
   <link rel="preload" as="style" href="/vendor/bootstrap.min.css" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="/vendor/bootstrap.min.css" /></noscript>
   <style>
@@ -99,7 +99,7 @@
     .b-livre      { background: rgba(148,163,184,.1); color: var(--muted); border: 1px solid rgba(148,163,184,.2); }
     .tag-cat { font-size: .72rem; font-weight: 600; color: var(--accent); background: rgba(139,92,246,.1); padding: 2px 8px; border-radius: 12px; }
 
-    /* ---- Dashboard / mini-gestÃ£o ---- */
+    /* ---- Dashboard / mini-gestão ---- */
     .kpi {
       border: 1px solid var(--border-card); border-radius: var(--radius);
       background: var(--card); padding: 14px 16px;
@@ -155,7 +155,7 @@
 
     .text-muted { color: var(--muted) !important; }
 
-    /* ---- ConfiguraÃ§Ãµes: expediente semanal ---- */
+    /* ---- Configurações: expediente semanal ---- */
     .conf-semana { display: flex; flex-direction: column; gap: 8px; }
     .conf-dia {
       display: grid;
@@ -195,9 +195,9 @@
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
         <div>
           <h1>Painel do Igor</h1>
-          <p>ServiÃ§os, agenda e memÃ³ria do assistente â€” vale imediatamente, sem reiniciar o bot.</p>
+          <p>Serviços, agenda e memória do assistente — vale imediatamente, sem reiniciar o bot.</p>
         </div>
-        <span class="hero-meta">âš¡ 24/7</span>
+        <span class="hero-meta">⚡ 24/7</span>
       </div>
     </div>
   </header>
@@ -206,13 +206,13 @@
 
     <ul class="nav nav-tabs mb-4" role="tablist">
       <li class="nav-item" role="presentation">
-        <a class="nav-link" id="tab-btn-whatsapp" href="#/whatsapp">ðŸ“± WhatsApp</a>
+        <a class="nav-link" id="tab-btn-whatsapp" href="#/whatsapp">📱 WhatsApp</a>
       </li>
       <li class="nav-item" role="presentation">
         <a class="nav-link active" id="tab-btn-dashboard" href="#/dashboard">Dashboard</a>
       </li>
       <li class="nav-item" role="presentation">
-        <a class="nav-link" id="tab-btn-servicos" href="#/servicos">ServiÃ§os</a>
+        <a class="nav-link" id="tab-btn-servicos" href="#/servicos">Serviços</a>
       </li>
       <li class="nav-item" role="presentation">
         <a class="nav-link" id="tab-btn-agenda" href="#/agenda">Agenda</a>
@@ -224,7 +224,7 @@
         <a class="nav-link" id="tab-btn-persona" href="#/persona">Persona</a>
       </li>
       <li class="nav-item" role="presentation">
-        <a class="nav-link" id="tab-btn-configuracoes" href="#/configuracoes">âš™ï¸ ConfiguraÃ§Ãµes</a>
+        <a class="nav-link" id="tab-btn-configuracoes" href="#/configuracoes">⚙️ Configurações</a>
       </li>
     </ul>
 
@@ -233,36 +233,36 @@
       <!-- ============ ABA WHATSAPP (pareamento) ============ -->
       <div class="tab-pane" id="tab-whatsapp" role="tabpanel">
         <div class="alert alert-primary d-flex align-items-center gap-2 inline-alert py-2" role="alert">
-          <span>ðŸ“±</span>
-          <span>Para o bot atender, o WhatsApp precisa estar conectado. Escaneie o QR abaixo com o celular do Igor (<strong>Ajustes â†’ Aparelhos conectados â†’ Conectar um aparelho</strong>).</span>
+          <span>📱</span>
+          <span>Para o bot atender, o WhatsApp precisa estar conectado. Escaneie o QR abaixo com o celular do Igor (<strong>Ajustes → Aparelhos conectados → Conectar um aparelho</strong>).</span>
         </div>
 
         <div class="card shadow-sm">
           <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <span>Status da conexÃ£o</span>
-            <span class="badge" id="wa-badge">consultandoâ€¦</span>
+            <span>Status da conexão</span>
+            <span class="badge" id="wa-badge">consultando…</span>
           </div>
           <div class="card-body d-flex flex-column align-items-center gap-3 py-4">
-            <img id="wa-qr" alt="QR Code (aguardandoâ€¦)" src="" style="display:none;width:280px;height:280px;background:#fff;padding:8px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);" />
-            <p id="wa-status" class="mb-0 text-muted" style="font-size:.85rem;">Consultando o estado do WhatsAppâ€¦</p>
-            <a class="btn btn-outline-primary btn-sm" href="/qr/" target="_blank" rel="noopener">Abrir pÃ¡gina de QR em outra aba</a>
+            <img id="wa-qr" alt="QR Code (aguardando…)" src="" style="display:none;width:280px;height:280px;background:#fff;padding:8px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);" />
+            <p id="wa-status" class="mb-0 text-muted" style="font-size:.85rem;">Consultando o estado do WhatsApp…</p>
+            <a class="btn btn-outline-primary btn-sm" href="/qr/" target="_blank" rel="noopener">Abrir página de QR em outra aba</a>
           </div>
         </div>
 
         <div class="card shadow-sm mt-4">
           <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <span>ðŸŽ›ï¸ Controles do agente</span>
-            <small>aÃ§Ãµes no processo do bot</small>
+            <span>🎛️ Controles do agente</span>
+            <small>ações no processo do bot</small>
           </div>
           <div class="card-body">
             <div class="alert inline-alert d-none mb-3 py-2" id="wa-ctrl-status" role="status"></div>
             <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-outline-primary" id="btn-agente-reiniciar" title="Reinicia o serviÃ§o (mantÃ©m a sessÃ£o). A pÃ¡gina volta em alguns segundos.">ðŸ”„ Reiniciar agente</button>
-              <button type="button" class="btn btn-outline-warning" id="btn-agente-reparear" title="Apaga a sessÃ£o atual e gera um QR novo (corrige falhas de sincronizaÃ§Ã£o).">ðŸ“² Re-parear WhatsApp</button>
-              <button type="button" class="btn btn-outline-danger" id="btn-agente-desligar" title="Para o serviÃ§o. Para religar, use SSH: systemctl --user start whatsapp-ai-agent">â» Desligar agente</button>
+              <button type="button" class="btn btn-outline-primary" id="btn-agente-reiniciar" title="Reinicia o serviço (mantém a sessão). A página volta em alguns segundos.">🔄 Reiniciar agente</button>
+              <button type="button" class="btn btn-outline-warning" id="btn-agente-reparear" title="Apaga a sessão atual e gera um QR novo (corrige falhas de sincronização).">📲 Re-parear WhatsApp</button>
+              <button type="button" class="btn btn-outline-danger" id="btn-agente-desligar" title="Para o serviço. Para religar, use SSH: systemctl --user start whatsapp-ai-agent">⏻ Desligar agente</button>
             </div>
             <p class="text-muted mb-0 mt-3" style="font-size:.78rem;">
-              Reiniciar/re-parear derrubam a pÃ¡gina por alguns segundos (o serviÃ§o religa sozinho). <strong>Desligar</strong> deixa o bot parado atÃ© religar manualmente via SSH.
+              Reiniciar/re-parear derrubam a página por alguns segundos (o serviço religa sozinho). <strong>Desligar</strong> deixa o bot parado até religar manualmente via SSH.
             </p>
           </div>
         </div>
@@ -274,42 +274,42 @@
           <div class="col-6 col-md-4 col-lg-2">
             <div class="kpi">
               <div class="kpi-label">Clientes</div>
-              <div class="kpi-valor" data-kpi="clientes">â€”</div>
+              <div class="kpi-valor" data-kpi="clientes">—</div>
               <div class="kpi-sublinha" data-kpi-sub="clientes"></div>
             </div>
           </div>
           <div class="col-6 col-md-4 col-lg-2">
             <div class="kpi">
-              <div class="kpi-label">ServiÃ§os ativos</div>
-              <div class="kpi-valor kpi-valor-frio" data-kpi="servicos_ativos">â€”</div>
+              <div class="kpi-label">Serviços ativos</div>
+              <div class="kpi-valor kpi-valor-frio" data-kpi="servicos_ativos">—</div>
               <div class="kpi-sublinha" data-kpi-sub="servicos_ativos"></div>
             </div>
           </div>
           <div class="col-6 col-md-4 col-lg-2">
             <div class="kpi">
               <div class="kpi-label">Agendado</div>
-              <div class="kpi-valor" data-kpi="agendado">â€”</div>
+              <div class="kpi-valor" data-kpi="agendado">—</div>
               <div class="kpi-sublinha">futuro</div>
             </div>
           </div>
           <div class="col-6 col-md-4 col-lg-2">
             <div class="kpi">
               <div class="kpi-label">Confirmado</div>
-              <div class="kpi-valor" data-kpi="confirmada">â€”</div>
+              <div class="kpi-valor" data-kpi="confirmada">—</div>
               <div class="kpi-sublinha">futuro</div>
             </div>
           </div>
           <div class="col-6 col-md-4 col-lg-2">
             <div class="kpi">
               <div class="kpi-label">Bloqueados</div>
-              <div class="kpi-valor" data-kpi="bloqueados">â€”</div>
+              <div class="kpi-valor" data-kpi="bloqueados">—</div>
               <div class="kpi-sublinha">chats fechados</div>
             </div>
           </div>
           <div class="col-6 col-md-4 col-lg-2">
             <div class="kpi">
               <div class="kpi-label">Avisos fila</div>
-              <div class="kpi-valor" data-kpi="avisos_pendentes">â€”</div>
+              <div class="kpi-valor" data-kpi="avisos_pendentes">—</div>
               <div class="kpi-sublinha">p/ WhatsApp</div>
             </div>
           </div>
@@ -318,15 +318,15 @@
         <div class="row g-3">
           <div class="col-lg-6">
             <div class="card shadow-sm h-100">
-              <div class="card-header">PrÃ³ximos agendamentos</div>
+              <div class="card-header">Próximos agendamentos</div>
               <div class="table-responsive" id="dash-proximos"></div>
             </div>
           </div>
           <div class="col-lg-6">
             <div class="card shadow-sm h-100">
               <div class="card-header d-flex align-items-center justify-content-between gap-2">
-                <span>Ãšltimos clientes</span>
-                <a href="#/clientes" class="small" style="color:var(--primary);">ver todos â†’</a>
+                <span>Últimos clientes</span>
+                <a href="#/clientes" class="small" style="color:var(--primary);">ver todos →</a>
               </div>
               <div id="dash-clientes"></div>
             </div>
@@ -338,8 +338,8 @@
       <div class="tab-pane" id="tab-clientes" role="tabpanel">
         <div class="card shadow-sm">
           <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <span>Clientes na memÃ³ria do assistente</span>
-            <input type="search" class="form-control" id="busca-clientes" placeholder="Buscar por nome ou telefoneâ€¦" />
+            <span>Clientes na memória do assistente</span>
+            <input type="search" class="form-control" id="busca-clientes" placeholder="Buscar por nome ou telefone…" />
           </div>
           <div class="table-responsive" id="clientes-lista"></div>
         </div>
@@ -348,8 +348,8 @@
       <!-- ============ ABA PERSONA ============ -->
       <div class="tab-pane" id="tab-persona" role="tabpanel">
         <div class="alert alert-primary d-flex align-items-center gap-2 inline-alert py-2" role="alert">
-          <span>ðŸ§ </span>
-          <span>Personalize a IA em linguagem simples. As regras de <strong>seguranÃ§a</strong> (nunca informar preÃ§o, nunca se passar por vocÃª, anti-abuso) ficam fixas e <strong>nÃ£o</strong> podem ser alteradas aqui.</span>
+          <span>🧠</span>
+          <span>Personalize a IA em linguagem simples. As regras de <strong>segurança</strong> (nunca informar preço, nunca se passar por você, anti-abuso) ficam fixas e <strong>não</strong> podem ser alteradas aqui.</span>
         </div>
 
         <div class="card shadow-sm">
@@ -365,31 +365,31 @@
                   <input type="text" class="form-control" id="p-assistente" placeholder="Ex: Assistente Virtual" />
                 </div>
                 <div class="col-md-6 col-lg-4">
-                  <label class="form-label" for="p-negocio">Nome / identidade do negÃ³cio</label>
+                  <label class="form-label" for="p-negocio">Nome / identidade do negócio</label>
                   <input type="text" class="form-control" id="p-negocio" placeholder="Ex: Maria Souza (Studio MS)" />
                 </div>
                 <div class="col-md-6 col-lg-4">
                   <label class="form-label" for="p-responsavel">Como chamar o profissional</label>
-                  <input type="text" class="form-control" id="p-responsavel" placeholder="Ex: a Maria, a equipe, o Dr. JoÃ£o" />
+                  <input type="text" class="form-control" id="p-responsavel" placeholder="Ex: a Maria, a equipe, o Dr. João" />
                 </div>
               </div>
 
               <div class="mt-3">
-                <label class="form-label" for="p-descricao">O que o negÃ³cio oferece</label>
+                <label class="form-label" for="p-descricao">O que o negócio oferece</label>
                 <textarea class="form-control" id="p-descricao" rows="2"
-                          placeholder="Ex: cortes e barba, atendimento por ordem de chegadaâ€¦"></textarea>
+                          placeholder="Ex: cortes e barba, atendimento por ordem de chegada…"></textarea>
               </div>
 
               <div class="mt-3">
                 <label class="form-label" for="p-tom">Personalidade e jeito de falar</label>
                 <textarea class="form-control" id="p-tom" rows="3"
-                          placeholder="Ex: DescontraÃ­da e prÃ³xima, fala de forma simples, sem gÃ­rias pesadasâ€¦"></textarea>
+                          placeholder="Ex: Descontraída e próxima, fala de forma simples, sem gírias pesadas…"></textarea>
               </div>
 
               <div class="mt-3">
-                <label class="form-label" for="p-saudacao">Mensagem de boas-vindas <small class="text-muted">(opcional â€” usada quando o cliente chega)</small></label>
+                <label class="form-label" for="p-saudacao">Mensagem de boas-vindas <small class="text-muted">(opcional — usada quando o cliente chega)</small></label>
                 <textarea class="form-control" id="p-saudacao" rows="2"
-                          placeholder="Ex: OlÃ¡! ðŸ‘‹ Bem-vindo(a). Como posso te ajudar hoje?"></textarea>
+                          placeholder="Ex: Olá! 👋 Bem-vindo(a). Como posso te ajudar hoje?"></textarea>
               </div>
 
               <div class="form-check form-switch mt-3">
@@ -401,29 +401,29 @@
                 <div class="col-md-6">
                   <label class="form-label" for="p-sempre">Sempre fazer <small class="text-muted">(um item por linha)</small></label>
                   <textarea class="form-control" id="p-sempre" rows="3"
-                            placeholder="Ex: perguntar o nome do cliente&#10;Ex: confirmar o horÃ¡rio antes de agendar"></textarea>
+                            placeholder="Ex: perguntar o nome do cliente&#10;Ex: confirmar o horário antes de agendar"></textarea>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="p-nunca">Nunca fazer <small class="text-muted">(um item por linha)</small></label>
                   <textarea class="form-control" id="p-nunca" rows="3"
-                            placeholder="Ex: falar de assuntos polÃ­ticos&#10;Ex: usar gÃ­rias"></textarea>
+                            placeholder="Ex: falar de assuntos políticos&#10;Ex: usar gírias"></textarea>
                 </div>
               </div>
 
               <div class="mt-3">
-                <label class="form-label" for="p-extra">ObservaÃ§Ãµes livres <small class="text-muted">(avanÃ§ado, opcional)</small></label>
+                <label class="form-label" for="p-extra">Observações livres <small class="text-muted">(avançado, opcional)</small></label>
                 <textarea class="form-control" id="p-extra" rows="2"
-                          placeholder="Qualquer orientaÃ§Ã£o extra para a IA seguir no atendimentoâ€¦"></textarea>
+                          placeholder="Qualquer orientação extra para a IA seguir no atendimento…"></textarea>
               </div>
 
               <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
                 <button type="submit" class="btn btn-primary" id="persona-salvar">Salvar persona</button>
-                <button type="button" class="btn btn-outline-secondary" id="persona-preview-btn">PrÃ©-visualizar prompt</button>
-                <button type="button" class="btn btn-outline-secondary" id="persona-reset-btn">Restaurar padrÃ£o</button>
+                <button type="button" class="btn btn-outline-secondary" id="persona-preview-btn">Pré-visualizar prompt</button>
+                <button type="button" class="btn btn-outline-secondary" id="persona-reset-btn">Restaurar padrão</button>
                 <div class="alert mb-0 py-1 px-3 inline-alert d-none" id="persona-status" role="status"></div>
               </div>
               <p class="text-muted mt-3 mb-0" style="font-size:.78rem;">
-                Arquivo editÃ¡vel: <code id="persona-arquivo">data/persona.json</code>
+                Arquivo editável: <code id="persona-arquivo">data/persona.json</code>
               </p>
             </form>
           </div>
@@ -431,7 +431,7 @@
 
         <div class="card shadow-sm mt-4 d-none" id="persona-preview-card">
           <div class="card-header d-flex align-items-center justify-content-between gap-2">
-            <span>PrÃ©-visualizaÃ§Ã£o do prompt da IA</span>
+            <span>Pré-visualização do prompt da IA</span>
             <div class="d-flex gap-2">
               <button type="button" class="btn btn-sm btn-outline-secondary active" data-canal="whatsapp">WhatsApp</button>
               <button type="button" class="btn btn-sm btn-outline-secondary" data-canal="web">Chat web</button>
@@ -443,10 +443,10 @@
         </div>
       </div>
 
-      <!-- ============ ABA CONFIGURAÃ‡Ã•ES ============ -->
+      <!-- ============ ABA CONFIGURAÇÕES ============ -->
       <div class="tab-pane" id="tab-configuracoes" role="tabpanel">
         <div class="alert alert-primary d-flex align-items-center gap-2 inline-alert py-2" role="alert">
-          <span>âš™ï¸</span>
+          <span>⚙️</span>
           <span>Estes ajustes valem <strong>na hora</strong>, sem reiniciar o bot. Ficam salvos em <code>data/settings.json</code>.</span>
         </div>
 
@@ -454,19 +454,19 @@
           <div class="col-md-5">
             <div class="card shadow-sm h-100">
               <div class="card-header d-flex align-items-center justify-content-between gap-2">
-                <span>ðŸ”” NotificaÃ§Ãµes de agendamento</span>
+                <span>🔔 Notificações de agendamento</span>
               </div>
               <div class="card-body">
                 <form id="conf-notif-form" novalidate>
                   <label class="form-label" for="conf-notif-whatsapp">WhatsApp do Igor</label>
-                  <input type="text" class="form-control" id="conf-notif-whatsapp" placeholder="5524998190280 (DDI+DDD+nÃºmero)" />
+                  <input type="text" class="form-control" id="conf-notif-whatsapp" placeholder="5524998190280 (DDI+DDD+número)" />
                   <div class="form-text">Vazio = usa o valor do <code>.env</code> (<code>NOTIF_WHATSAPP</code>).</div>
 
                   <label class="form-label mt-3" for="conf-notif-email">Email do Igor</label>
                   <input type="email" class="form-control" id="conf-notif-email" placeholder="voce@exemplo.com" />
                   <div class="form-text">Vazio = usa o valor do <code>.env</code> (<code>NOTIF_EMAIL</code>).</div>
 
-                  <button type="submit" class="btn btn-primary mt-3">Salvar notificaÃ§Ãµes</button>
+                  <button type="submit" class="btn btn-primary mt-3">Salvar notificações</button>
                   <div class="alert inline-alert d-none mt-2 py-2" id="conf-notif-status" role="status"></div>
                 </form>
               </div>
@@ -476,7 +476,7 @@
           <div class="col-md-7">
             <div class="card shadow-sm h-100">
               <div class="card-header d-flex align-items-center justify-content-between gap-2">
-                <span>ðŸ•’ HorÃ¡rios de trabalho</span>
+                <span>🕒 Horários de trabalho</span>
                 <small>bloqueados para agendamento</small>
               </div>
               <div class="card-body">
@@ -484,7 +484,7 @@
 
                   <label class="form-label">Expediente semanal</label>
                   <div class="conf-semana" id="conf-semana"><!-- linhas geradas via JS --></div>
-                  <div class="form-text mt-1">Ligue o interruptor nos dias em que o Igor <strong>trabalha</strong> â€” o bot nÃ£o oferece esses horÃ¡rios ao cliente.</div>
+                  <div class="form-text mt-1">Ligue o interruptor nos dias em que o Igor <strong>trabalha</strong> — o bot não oferece esses horários ao cliente.</div>
 
                   <hr class="conf-divisor" />
 
@@ -495,11 +495,11 @@
                       <select class="form-select" id="conf-agenda-start"></select>
                     </div>
                     <div class="col-6">
-                      <label class="form-label small text-muted" for="conf-agenda-end">AtÃ©</label>
+                      <label class="form-label small text-muted" for="conf-agenda-end">Até</label>
                       <select class="form-select" id="conf-agenda-end"></select>
                     </div>
                     <div class="col-6">
-                      <label class="form-label small text-muted" for="conf-agenda-slot">DuraÃ§Ã£o do horÃ¡rio</label>
+                      <label class="form-label small text-muted" for="conf-agenda-slot">Duração do horário</label>
                       <select class="form-select" id="conf-agenda-slot">
                         <option value="15">15 min</option>
                         <option value="30">30 min</option>
@@ -510,7 +510,7 @@
                       </select>
                     </div>
                     <div class="col-6">
-                      <label class="form-label small text-muted" for="conf-agenda-horizon">Dias Ã  frente</label>
+                      <label class="form-label small text-muted" for="conf-agenda-horizon">Dias à frente</label>
                       <select class="form-select" id="conf-agenda-horizon">
                         <option value="7">7 dias</option>
                         <option value="14">14 dias</option>
@@ -523,7 +523,7 @@
 
                   <div class="conf-resumo mt-3" id="conf-agenda-resumo"></div>
 
-                  <button type="submit" class="btn btn-primary mt-3">Salvar horÃ¡rios</button>
+                  <button type="submit" class="btn btn-primary mt-3">Salvar horários</button>
                   <div class="alert inline-alert d-none mt-2 py-2" id="conf-agenda-status" role="status"></div>
                 </form>
               </div>
@@ -532,24 +532,24 @@
         </div>
       </div>
 
-      <!-- ============ ABA SERVIÃ‡OS ============ -->
+      <!-- ============ ABA SERVIÇOS ============ -->
       <div class="tab-pane show active" id="tab-servicos" role="tabpanel">
         <div class="alert alert-primary d-flex align-items-center gap-2 inline-alert py-2" role="alert">
-          <span>â„¹ï¸</span>
-          <span>O bot <strong>nunca informa valores</strong> â€” o orÃ§amento Ã© passado pessoalmente pelo Igor.</span>
+          <span>ℹ️</span>
+          <span>O bot <strong>nunca informa valores</strong> — o orçamento é passado pessoalmente pelo Igor.</span>
         </div>
 
         <div class="card mb-4 shadow-sm">
           <div class="card-header">
-            <span id="form-title">Novo serviÃ§o</span>
+            <span id="form-title">Novo serviço</span>
             <small id="form-subtitle" class="ms-1">cadastre o que o assistente oferece</small>
           </div>
           <div class="card-body">
             <form id="servico-form" novalidate>
               <div class="row g-3 align-items-end">
                 <div class="col-md-6 col-lg-4">
-                  <label class="form-label" for="nome">Nome do serviÃ§o *</label>
-                  <input type="text" class="form-control" id="nome" placeholder="Ex: FormataÃ§Ã£o de computador" required />
+                  <label class="form-label" for="nome">Nome do serviço *</label>
+                  <input type="text" class="form-control" id="nome" placeholder="Ex: Formatação de computador" required />
                 </div>
                 <div class="col-md-6 col-lg-4">
                   <label class="form-label" for="categoria">Categoria</label>
@@ -570,13 +570,13 @@
                 </div>
               </div>
               <div class="mt-3">
-                <label class="form-label" for="descricao">DescriÃ§Ã£o</label>
+                <label class="form-label" for="descricao">Descrição</label>
                 <textarea class="form-control" id="descricao" rows="2"
-                          placeholder="O que estÃ¡ incluso, para quem Ã©..."></textarea>
+                          placeholder="O que está incluso, para quem é..."></textarea>
               </div>
               <div class="d-flex align-items-center gap-2 mt-4">
                 <button type="submit" class="btn btn-primary" id="submit-btn">Cadastrar</button>
-                <button type="button" class="btn btn-outline-secondary" id="cancelar-btn" hidden>Cancelar ediÃ§Ã£o</button>
+                <button type="button" class="btn btn-outline-secondary" id="cancelar-btn" hidden>Cancelar edição</button>
                 <div class="alert mb-0 py-1 px-3 inline-alert d-none" id="status" role="status"></div>
               </div>
             </form>
@@ -584,7 +584,7 @@
         </div>
 
         <div class="card shadow-sm">
-          <div class="card-header">ServiÃ§os cadastrados</div>
+          <div class="card-header">Serviços cadastrados</div>
           <div class="table-responsive">
             <div id="lista"></div>
           </div>
@@ -619,8 +619,8 @@
 
         <div class="card shadow-sm" id="agenda-form-card">
           <div class="card-header">
-            <span id="agenda-form-title">Novo agendamento / horÃ¡rio</span>
-            <small class="ms-1">crie, reaja ou marque um horÃ¡rio livre</small>
+            <span id="agenda-form-title">Novo agendamento / horário</span>
+            <small class="ms-1">crie, reaja ou marque um horário livre</small>
           </div>
           <div class="card-body">
             <form id="agenda-form" novalidate>
@@ -635,7 +635,7 @@
                     <option value="agendado">Agendado</option>
                     <option value="confirmada">Confirmada</option>
                     <option value="cancelada">Cancelada</option>
-                    <option value="livre">Livre (horÃ¡rio disponÃ­vel)</option>
+                    <option value="livre">Livre (horário disponível)</option>
                   </select>
                 </div>
                 <div class="col-md-3 col-lg-2">
@@ -647,13 +647,13 @@
                   <input type="text" class="form-control" id="ag-nome" placeholder="Ex: Maria Souza" />
                 </div>
                 <div class="col-md-6 col-lg-3">
-                  <label class="form-label" for="ag-motivo">Motivo / serviÃ§o</label>
-                  <input type="text" class="form-control" id="ag-motivo" placeholder="Ex: InstalaÃ§Ã£o de AutoCAD" />
+                  <label class="form-label" for="ag-motivo">Motivo / serviço</label>
+                  <input type="text" class="form-control" id="ag-motivo" placeholder="Ex: Instalação de AutoCAD" />
                 </div>
               </div>
               <div class="d-flex align-items-center gap-2 mt-3">
                 <button type="submit" class="btn btn-primary" id="agenda-submit-btn">Criar</button>
-                <button type="button" class="btn btn-outline-secondary" id="agenda-cancelar-btn" hidden>Cancelar ediÃ§Ã£o</button>
+                <button type="button" class="btn btn-outline-secondary" id="agenda-cancelar-btn" hidden>Cancelar edição</button>
                 <div class="alert mb-0 py-1 px-3 inline-alert d-none" id="agenda-status" role="status"></div>
               </div>
             </form>
@@ -664,14 +664,14 @@
     </div>
 
     <p class="text-center text-muted" style="font-size:.8rem;margin-top:2rem;">
-      Painel local Â· servido em http://127.0.0.1:3000 â€” alteraÃ§Ãµes valem imediatamente.
+      Painel local · servido em http://127.0.0.1:3000 — alterações valem imediatamente.
     </p>
   </main>
 
   <script>
-    // ---- Router SPA: navegaÃ§Ã£o pelas rotas do cabeÃ§alho ----
+    // ---- Router SPA: navegação pelas rotas do cabeçalho ----
     // (#/dashboard, #/servicos, #/agenda, #/clientes). Agenda e clientes
-    // sÃ£o lazy: sÃ³ montam quando a rota abre pela primeira vez.
+    // são lazy: só montam quando a rota abre pela primeira vez.
     let agendaCarregado = false;
     let clientesCarregado = false;
     let personaCarregada = false;
@@ -727,25 +727,25 @@
           const d = await res.json();
           if (d.conectado) {
             img.style.display = 'none';
-            badge.textContent = 'Conectado âœ…';
+            badge.textContent = 'Conectado ✅';
             badge.className = 'badge bg-success';
-            status.textContent = 'WhatsApp conectado â€” o bot jÃ¡ atende.';
+            status.textContent = 'WhatsApp conectado — o bot já atende.';
             return;
           }
           badge.className = 'badge bg-warning text-dark';
           if (d.temQr) {
             img.style.display = 'block';
             img.src = (window.__API_BASE__ || '') + '/qr.png?t=' + Date.now();
-            badge.textContent = 'QR disponÃ­vel';
-            status.textContent = 'Escaneie o QR com o WhatsApp do Igor â€” atualiza sozinho.';
+            badge.textContent = 'QR disponível';
+            status.textContent = 'Escaneie o QR com o WhatsApp do Igor — atualiza sozinho.';
           } else {
             img.style.display = 'none';
             badge.textContent = 'Aguardando QR';
-            status.textContent = 'Aguardando o WhatsApp gerar o QRâ€¦';
+            status.textContent = 'Aguardando o WhatsApp gerar o QR…';
           }
         } catch (err) {
           badge.className = 'badge bg-secondary';
-          status.textContent = 'NÃ£o consegui consultar o status. Tentando de novoâ€¦';
+          status.textContent = 'Não consegui consultar o status. Tentando de novo…';
         }
       }
 
@@ -763,13 +763,13 @@
 
     async function acaoAgente(acao, pergunta, desliga = false) {
       if (pergunta && !confirm(pergunta)) return;
-      setCtrlStatus('Enviandoâ€¦', 'primary');
+      setCtrlStatus('Enviando…', 'primary');
       try {
         await api('/api/agente/' + acao, 'POST');
         setCtrlStatus(
           desliga
             ? 'Agente desligado. Para religar: systemctl --user start whatsapp-ai-agent'
-            : 'AÃ§Ã£o enviada â€” a pÃ¡gina vai atualizar sozinha em instantes.',
+            : 'Ação enviada — a página vai atualizar sozinha em instantes.',
           'success'
         );
         if (!desliga) setTimeout(() => location.reload(), 6000);
@@ -779,17 +779,17 @@
     }
 
     document.getElementById('btn-agente-reiniciar').addEventListener('click', () =>
-      acaoAgente('reiniciar', 'Reiniciar o agente agora? A pÃ¡gina fica fora por alguns segundos.')
+      acaoAgente('reiniciar', 'Reiniciar o agente agora? A página fica fora por alguns segundos.')
     );
     document.getElementById('btn-agente-reparear').addEventListener('click', () =>
-      acaoAgente('reparear', 'Re-parear remove a sessÃ£o atual e pede um QR novo (corrige falhas de sincronizaÃ§Ã£o). Confirma?')
+      acaoAgente('reparear', 'Re-parear remove a sessão atual e pede um QR novo (corrige falhas de sincronização). Confirma?')
     );
     document.getElementById('btn-agente-desligar').addEventListener('click', () =>
-      acaoAgente('desligar', 'Desligar o agente? Ele sÃ³ volta via SSH: systemctl --user start whatsapp-ai-agent', true)
+      acaoAgente('desligar', 'Desligar o agente? Ele só volta via SSH: systemctl --user start whatsapp-ai-agent', true)
     );
 
-    // ---- ConfiguraÃ§Ãµes (notificaÃ§Ãµes + horÃ¡rios) ----
-    const NOMES_DIAS = ['Domingo', 'Segunda', 'TerÃ§a', 'Quarta', 'Quinta', 'Sexta', 'SÃ¡bado'];
+    // ---- Configurações (notificações + horários) ----
+    const NOMES_DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
     function opcoesHora(de, ate) {
       let html = '';
@@ -808,8 +808,8 @@
               <input class="form-check-input conf-toggle" type="checkbox" id="conf-dia-${d}" />
               <label class="form-check-label" for="conf-dia-${d}">trabalha</label>
             </div>
-            <select class="conf-inicio" aria-label="inÃ­cio">${opcoesHora(0, 23)}</select>
-            <span class="conf-sep">Ã s</span>
+            <select class="conf-inicio" aria-label="início">${opcoesHora(0, 23)}</select>
+            <span class="conf-sep">às</span>
             <select class="conf-fim" aria-label="fim">${opcoesHora(1, 24)}</select>
           </div>`;
       }
@@ -884,8 +884,8 @@
       const str = serializarSemana();
       const el = document.getElementById('conf-agenda-resumo');
       el.innerHTML = str
-        ? 'HorÃ¡rios bloqueados (WORK_SCHEDULE): <code>' + str + '</code>'
-        : 'Nenhum dia marcado â€” o bot poderÃ¡ agendar em todos os horÃ¡rios.';
+        ? 'Horários bloqueados (WORK_SCHEDULE): <code>' + str + '</code>'
+        : 'Nenhum dia marcado — o bot poderá agendar em todos os horários.';
     }
 
     function garantirOpcao(sel, valor, rotulo) {
@@ -945,7 +945,7 @@
           },
         });
         preencherConfiguracoes(configuracoes);
-        showStatus(status, 'NotificaÃ§Ãµes salvas. âœ…', true);
+        showStatus(status, 'Notificações salvas. ✅', true);
       } catch (err) {
         showStatus(status, err.message, false);
       }
@@ -965,7 +965,7 @@
           },
         });
         preencherConfiguracoes(configuracoes);
-        showStatus(status, 'HorÃ¡rios salvos e agenda re-seedada. âœ…', true);
+        showStatus(status, 'Horários salvos e agenda re-seedada. ✅', true);
       } catch (err) {
         showStatus(status, err.message, false);
       }
@@ -990,11 +990,11 @@
         body: body !== undefined ? JSON.stringify(body) : undefined,
       });
       const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.erro || 'Falha na requisiÃ§Ã£o');
+      if (!res.ok || !data.ok) throw new Error(data.erro || 'Falha na requisição');
       return data;
     }
 
-    // ================= ABA SERVIÃ‡OS =================
+    // ================= ABA SERVIÇOS =================
     const listaEl = document.getElementById('lista');
     const formEl = document.getElementById('servico-form');
     const formTitle = document.getElementById('form-title');
@@ -1011,7 +1011,7 @@
       document.getElementById('ordem').value = service.ordem ?? 0;
       document.getElementById('ativo').checked = !!service.ativo;
       formTitle.textContent = `Editar: ${service.nome}`;
-      submitBtn.textContent = 'Salvar alteraÃ§Ãµes';
+      submitBtn.textContent = 'Salvar alterações';
       cancelarBtn.hidden = false;
     }
 
@@ -1019,7 +1019,7 @@
       editandoId = null;
       formEl.reset();
       document.getElementById('ativo').checked = true;
-      formTitle.textContent = 'Novo serviÃ§o';
+      formTitle.textContent = 'Novo serviço';
       submitBtn.textContent = 'Cadastrar';
       cancelarBtn.hidden = true;
     }
@@ -1036,7 +1036,7 @@
       try {
         const { servicos } = await api('/api/servicos');
         if (!servicos.length) {
-          listaEl.innerHTML = '<div class="text-center text-muted p-4">Nenhum serviÃ§o cadastrado ainda.</div>';
+          listaEl.innerHTML = '<div class="text-center text-muted p-4">Nenhum serviço cadastrado ainda.</div>';
           return;
         }
         listaEl.innerHTML = `
@@ -1046,9 +1046,9 @@
                 <th style="width:52px;">Ord</th>
                 <th>Nome</th>
                 <th style="width:180px;">Categoria</th>
-                <th>DescriÃ§Ã£o</th>
+                <th>Descrição</th>
                 <th class="text-center" style="width:86px;">Ativo</th>
-                <th style="width:150px;">AÃ§Ãµes</th>
+                <th style="width:150px;">Ações</th>
               </tr>
             </thead>
             <tbody>
@@ -1056,8 +1056,8 @@
                 <tr>
                   <td class="text-muted">${s.ordem ?? 0}</td>
                   <td><strong>${esc(s.nome)}</strong></td>
-                  <td>${s.categoria ? `<span class="badge text-bg-light border tag-cat">${esc(s.categoria)}</span>` : 'â€”'}</td>
-                  <td class="text-muted" style="font-size:.86rem;max-width:320px;">${esc(s.descricao || 'â€”')}</td>
+                  <td>${s.categoria ? `<span class="badge text-bg-light border tag-cat">${esc(s.categoria)}</span>` : '—'}</td>
+                  <td class="text-muted" style="font-size:.86rem;max-width:320px;">${esc(s.descricao || '—')}</td>
                   <td class="text-center">
                     <div class="form-check form-switch justify-content-center">
                       <input class="form-check-input" type="checkbox" ${s.ativo ? 'checked' : ''}
@@ -1101,19 +1101,19 @@
     };
 
     window.excluir = async (id) => {
-      const nome = prompt('Digite o nome do serviÃ§o para confirmar a exclusÃ£o:');
+      const nome = prompt('Digite o nome do serviço para confirmar a exclusão:');
       if (!nome) return;
       try {
         const { servicos } = await api('/api/servicos');
         const alvo = servicos.find((x) => x.id === id);
         if (alvo && alvo.nome.toLowerCase() !== nome.trim().toLowerCase()) {
-          showStatus(statusEl, 'Nome nÃ£o confere. ExclusÃ£o cancelada.', false);
+          showStatus(statusEl, 'Nome não confere. Exclusão cancelada.', false);
           return;
         }
         await api(`/api/servicos/${id}`, 'DELETE');
         if (editandoId === id) limparForm();
         await carregarLista();
-        showStatus(statusEl, 'ServiÃ§o excluÃ­do.');
+        showStatus(statusEl, 'Serviço excluído.');
       } catch (err) { showStatus(statusEl, err.message, false); }
     };
 
@@ -1126,14 +1126,14 @@
         ordem: Number(document.getElementById('ordem').value || 0),
         ativo: document.getElementById('ativo').checked,
       };
-      if (!payload.nome) { showStatus(statusEl, 'Informe o nome do serviÃ§o.', false); return; }
+      if (!payload.nome) { showStatus(statusEl, 'Informe o nome do serviço.', false); return; }
       try {
         if (editandoId) {
           await api(`/api/servicos/${editandoId}`, 'PUT', payload);
-          showStatus(statusEl, 'ServiÃ§o atualizado!');
+          showStatus(statusEl, 'Serviço atualizado!');
         } else {
           await api('/api/servicos', 'POST', payload);
-          showStatus(statusEl, 'ServiÃ§o cadastrado!');
+          showStatus(statusEl, 'Serviço cadastrado!');
         }
         limparForm();
         await carregarLista();
@@ -1164,11 +1164,11 @@
       const hoje = new Date();
       const hojeZero = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
       const diff = Math.round((dt - hojeZero) / 86400000);
-      const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'SÃ¡b'];
+      const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
       const nomeDia = diasSemana[dt.getDay()];
       const dataBr = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
-      if (diff === 0) return `Hoje â€” ${nomeDia}, ${dataBr}`;
-      if (diff === 1) return `AmanhÃ£ â€” ${nomeDia}, ${dataBr}`;
+      if (diff === 0) return `Hoje — ${nomeDia}, ${dataBr}`;
+      if (diff === 1) return `Amanhã — ${nomeDia}, ${dataBr}`;
       return `${nomeDia}, ${dataBr}`;
     }
 
@@ -1181,7 +1181,7 @@
         a.cliente_telefone && !a.cliente_telefone.startsWith('web_') ? a.cliente_telefone : '';
       document.getElementById('ag-motivo').value = a.motivo || '';
       agendaFormTitle.textContent = `Editar: ${a.data_hora} (${STATUS_LABEL[a.status] || a.status})`;
-      agendaSubmitBtn.textContent = 'Salvar alteraÃ§Ãµes';
+      agendaSubmitBtn.textContent = 'Salvar alterações';
       agendaCancelarBtn.hidden = false;
       agendaCancelarBtn.classList.remove('d-none');
     }
@@ -1190,7 +1190,7 @@
       editandoAgendaId = null;
       agendaFormEl.reset();
       document.getElementById('ag-status').value = 'agendado';
-      agendaFormTitle.textContent = 'Novo agendamento / horÃ¡rio';
+      agendaFormTitle.textContent = 'Novo agendamento / horário';
       agendaSubmitBtn.textContent = 'Criar';
       agendaCancelarBtn.hidden = true;
       agendaCancelarBtn.classList.add('d-none');
@@ -1202,7 +1202,7 @@
       const comCliente = mostrar.filter((a) => a.status !== 'livre');
       const filtro = filtroStatus;
 
-      // Agrupa por dia (YYYY-MM-DD) para exibir cabeÃ§alho diÃ¡rio
+      // Agrupa por dia (YYYY-MM-DD) para exibir cabeçalho diário
       const grupos = new Map();
       for (const a of mostrar) {
         const dia = (a.data_hora || '').slice(0, 10);
@@ -1221,10 +1221,10 @@
               <td class="fw-semibold text-nowrap">${esc(hora)}${isNovo ? ' <span class="badge badge-status b-agendado ms-1">novo</span>' : ''}</td>
               <td class="cliente">
                 ${a.status === 'livre'
-                  ? '<span class="text-muted">â€”</span>'
+                  ? '<span class="text-muted">—</span>'
                   : `<strong>${esc(a.cliente_nome || 'Sem nome')}</strong><em>${esc(a.cliente_telefone)}</em>`}
               </td>
-              <td class="motivo-td">${a.motivo ? esc(a.motivo) : 'â€”'}</td>
+              <td class="motivo-td">${a.motivo ? esc(a.motivo) : '—'}</td>
               <td><span class="badge badge-status ${STATUS_BADGE[a.status] || 'text-bg-light'}">${STATUS_LABEL[a.status] || esc(a.status)}</span></td>
               <td>
                 <button class="btn btn-sm btn-outline-primary" onclick="editarAgenda(${a.id})">Editar</button>
@@ -1236,8 +1236,8 @@
 
       agendaListaEl.innerHTML = `
         <div class="text-muted px-3 pt-3" style="font-size:.82rem;">
-          ${agendaTodas.length} registro(s)${filtro !== 'todos' ? ` Â· filtro: ${STATUS_LABEL[filtro] || filtro}` : ''}
-          ${comCliente.length ? ` Â· ${comCliente.length} com cliente` : ''}
+          ${agendaTodas.length} registro(s)${filtro !== 'todos' ? ` · filtro: ${STATUS_LABEL[filtro] || filtro}` : ''}
+          ${comCliente.length ? ` · ${comCliente.length} com cliente` : ''}
         </div>
         ${!mostrar.length ? '<div class="text-center text-muted p-4">Nenhum registro para este filtro.</div>' : `
         <table class="table table-hover align-middle mb-0">
@@ -1247,7 +1247,7 @@
               <th>Cliente</th>
               <th>Motivo</th>
               <th style="width:110px;">Status</th>
-              <th style="width:150px;">AÃ§Ãµes</th>
+              <th style="width:150px;">Ações</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -1287,19 +1287,19 @@
     };
 
     window.excluirAgenda = async (id) => {
-      const texto = prompt('Digite a data/hora (ex.: 2026-09-17T21:00) para confirmar a exclusÃ£o:');
+      const texto = prompt('Digite a data/hora (ex.: 2026-09-17T21:00) para confirmar a exclusão:');
       if (!texto) return;
       try {
         const { agendamentos } = await api('/api/agendamentos');
         const alvo = agendamentos.find((x) => x.id === id);
         if (!alvo || alvo.data_hora !== texto.trim()) {
-          showStatus(agendaStatusEl, 'Data/hora nÃ£o confere. ExclusÃ£o cancelada.', false);
+          showStatus(agendaStatusEl, 'Data/hora não confere. Exclusão cancelada.', false);
           return;
         }
         await api(`/api/agendamentos/${id}`, 'DELETE');
         if (editandoAgendaId === id) limparAgendaForm();
         await carregarAgendamentos();
-        showStatus(agendaStatusEl, 'Registro excluÃ­do.');
+        showStatus(agendaStatusEl, 'Registro excluído.');
       } catch (err) { showStatus(agendaStatusEl, err.message, false); }
     };
 
@@ -1346,24 +1346,24 @@
       if (Number.isNaN(t)) return iso;
       const diffMin = Math.floor((Date.now() - t) / 60000);
       if (diffMin < 1) return 'agora';
-      if (diffMin < 60) return `hÃ¡ ${diffMin} min`;
+      if (diffMin < 60) return `há ${diffMin} min`;
       const h = Math.floor(diffMin / 60);
-      if (h < 24) return `hÃ¡ ${h}h`;
-      return `hÃ¡ ${Math.floor(h / 24)}d`;
+      if (h < 24) return `há ${h}h`;
+      return `há ${Math.floor(h / 24)}d`;
     }
 
     function formatoDia(iso) {
-      if (!iso) return 'â€”';
+      if (!iso) return '—';
       const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       const hoje = new Date();
       const hojeZero = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
       const diff = Math.round((dt - hojeZero) / 86400000);
-      const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'SÃ¡b'];
+      const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
       const nomeDia = diasSemana[dt.getDay()];
       const dataBr = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
       if (diff === 0) return `Hoje, ${dataBr}`;
-      if (diff === 1) return `AmanhÃ£, ${dataBr}`;
+      if (diff === 1) return `Amanhã, ${dataBr}`;
       if (diff === -1) return `Ontem, ${dataBr}`;
       return `${nomeDia}, ${dataBr}`;
     }
@@ -1372,13 +1372,13 @@
       try {
         const { painel } = await api('/api/dashboard');
         setKpi('clientes', painel.clientes, painel.bloqueados ? `${painel.bloqueados} bloqueado(s)` : 'ativos');
-        setKpi('servicos_ativos', `${painel.servicosAtivos}/${painel.servicos}`, 'do catÃ¡logo');
+        setKpi('servicos_ativos', `${painel.servicosAtivos}/${painel.servicos}`, 'do catálogo');
         setKpi('agendado', painel.agendaFutura.agendado ?? 0, 'futuro');
         setKpi('confirmada', painel.agendaFutura.confirmada ?? 0, 'futuro');
         setKpi('bloqueados', painel.bloqueados, 'chats fechados');
         setKpi('avisos_pendentes', painel.avisosPendentes, 'p/ WhatsApp');
 
-        // PrÃ³ximos agendamentos
+        // Próximos agendamentos
         const proxEl = document.getElementById('dash-proximos');
         if (!painel.proximos.length) {
           proxEl.innerHTML = '<div class="text-center text-muted p-4">Nenhum agendamento futuro.</div>';
@@ -1398,14 +1398,14 @@
                       <strong>${esc(a.cliente_nome || 'Sem nome')}</strong>
                       <em class="d-block text-muted" style="font-size:.75rem;">${esc(a.cliente_telefone || '')}</em>
                     </td>
-                    <td class="resumo-cell" style="max-width:200px;" title="${esc(a.motivo || '')}">${esc(a.motivo || 'â€”')}</td>
+                    <td class="resumo-cell" style="max-width:200px;" title="${esc(a.motivo || '')}">${esc(a.motivo || '—')}</td>
                     <td><span class="badge badge-status ${STATUS_BADGE_DASH[a.status] || 'text-bg-light'}">${STATUS_LABEL[a.status] || esc(a.status)}</span></td>
                   </tr>`).join('')}
               </tbody>
             </table>`;
         }
 
-        // Ãšltimos clientes
+        // Últimos clientes
         const cliEl = document.getElementById('dash-clientes');
         const { clientes } = await api('/api/clientes?q=');
         const recentes = clientes.slice(0, 6);
@@ -1416,7 +1416,7 @@
             <div class="cliente-linha">
               <div>
                 <div class="nome">${esc(c.nome || c.telefone)}</div>
-                <div class="subt">${esc(c.telefone)} Â· ${esc(dataRelativa(c.ultima_interacao_at))}</div>
+                <div class="subt">${esc(c.telefone)} · ${esc(dataRelativa(c.ultima_interacao_at))}</div>
               </div>
               ${c.chat_fechado ? '<span class="bloq">bloqueado</span>' : ''}
             </div>`).join('');
@@ -1453,10 +1453,10 @@
           <thead>
             <tr>
               <th style="width:190px;">Cliente</th>
-              <th>MemÃ³ria (resumo)</th>
-              <th style="width:100px;">Ãšltima interaÃ§Ã£o</th>
+              <th>Memória (resumo)</th>
+              <th style="width:100px;">Última interação</th>
               <th style="width:110px;">Chat</th>
-              <th style="width:130px;">AÃ§Ãµes</th>
+              <th style="width:130px;">Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -1466,7 +1466,7 @@
                   <strong>${esc(c.nome || '(sem nome)')}</strong>
                   <em class="d-block text-muted" style="font-size:.75rem;">${esc(c.telefone)}</em>
                 </td>
-                <td class="resumo-cell" style="max-width:360px;" title="${esc(c.resumo)}">${c.resumo ? esc(c.resumo) : 'â€”'}</td>
+                <td class="resumo-cell" style="max-width:360px;" title="${esc(c.resumo)}">${c.resumo ? esc(c.resumo) : '—'}</td>
                 <td class="hora-cell">${esc(dataRelativa(c.ultima_interacao_at))}</td>
                 <td>${c.chat_fechado
                     ? '<span class="badge badge-status b-cancelada">bloqueado</span>'
@@ -1474,7 +1474,7 @@
                 <td>
                   ${c.chat_fechado
                     ? `<button class="btn btn-sm btn-outline-primary" onclick="liberarChat('${esc(c.telefone)}')">Liberar</button>`
-                    : '<span class="text-muted" style="font-size:.8rem;">â€”</span>'}
+                    : '<span class="text-muted" style="font-size:.8rem;">—</span>'}
                 </td>
               </tr>`).join('')}
           </tbody>
@@ -1531,20 +1531,20 @@
       try {
         const { persona } = await api('/api/persona', 'PUT', lerPersonaForm());
         preencherPersonaForm(persona);
-        showStatus(status, 'Persona salva! A IA jÃ¡ estÃ¡ usando. âœ…', true);
+        showStatus(status, 'Persona salva! A IA já está usando. ✅', true);
       } catch (err) {
         showStatus(status, err.message, false);
       }
     });
 
     document.getElementById('persona-reset-btn').addEventListener('click', async () => {
-      if (!confirm('Restaurar a persona padrÃ£o? Suas personalizaÃ§Ãµes serÃ£o perdidas.')) return;
+      if (!confirm('Restaurar a persona padrão? Suas personalizações serão perdidas.')) return;
       const status = document.getElementById('persona-status');
       try {
         const { persona } = await api('/api/persona/reset', 'POST');
         preencherPersonaForm(persona);
         document.getElementById('persona-preview-card').classList.add('d-none');
-        showStatus(status, 'Persona restaurada ao padrÃ£o.', true);
+        showStatus(status, 'Persona restaurada ao padrão.', true);
       } catch (err) {
         showStatus(status, err.message, false);
       }
@@ -1555,7 +1555,7 @@
       const card = document.getElementById('persona-preview-card');
       card.classList.remove('d-none');
       const pre = document.getElementById('persona-preview');
-      pre.textContent = 'Gerandoâ€¦';
+      pre.textContent = 'Gerando…';
       try {
         const { prompt } = await api('/api/persona/preview', 'POST', {
           canal: personaPreviewCanal,
@@ -1576,7 +1576,7 @@
       });
     });
 
-    // ---- InÃ­cio: dashboard imediato; agenda e clientes sob demanda ----
+    // ---- Início: dashboard imediato; agenda e clientes sob demanda ----
     carregarCategorias();
     carregarLista();
     rotear();
