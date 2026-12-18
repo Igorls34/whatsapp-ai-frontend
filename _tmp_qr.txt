@@ -1,0 +1,39 @@
+    // ---- Pareamento do WhatsApp (QR na aba /whatsapp) ----
+    let waTimer = null;
+    function carregarWhatsapp() {
+      const img = document.getElementById('wa-qr');
+      const status = document.getElementById('wa-status');
+      const badge = document.getElementById('wa-badge');
+
+      async function atualizarWhatsapp() {
+        try {
+          const res = await fetch('/api/qr', { cache: 'no-store' });
+          const d = await res.json();
+          if (d.conectado) {
+            img.style.display = 'none';
+            badge.textContent = 'Conectado ?';
+            badge.className = 'badge bg-success';
+            status.textContent = 'WhatsApp conectado — o bot já atende.';
+            return;
+          }
+          badge.className = 'badge bg-warning text-dark';
+          if (d.temQr) {
+            img.style.display = 'block';
+            img.src = (window.__API_BASE__ || '') + '/qr.png?t=' + Date.now();
+            badge.textContent = 'QR disponível';
+            status.textContent = 'Escaneie o QR com o WhatsApp do Igor — atualiza sozinho.';
+          } else {
+            img.style.display = 'none';
+            badge.textContent = 'Aguardando QR';
+            status.textContent = 'Aguardando o WhatsApp gerar o QR…';
+          }
+        } catch (err) {
+          badge.className = 'badge bg-secondary';
+          status.textContent = 'Não consegui consultar o status. Tentando de novo…';
+        }
+      }
+
+      atualizarWhatsapp();
+      waTimer = setInterval(atualizarWhatsapp, 3000);
+    }
+

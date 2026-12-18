@@ -34,6 +34,18 @@
     var img = document.getElementById('qr');
     var status = document.getElementById('status');
 
+    async function carregarQrPng() {
+      // Usa fetch para que o wrapper do front injete o header ngrok-skip-browser-warning.
+      var res = await fetch(base + '/qr.png?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('QR HTTP ' + res.status);
+      var blob = await res.blob();
+      var url = URL.createObjectURL(blob);
+      var anterior = img.dataset.objUrl;
+      img.src = url;
+      img.dataset.objUrl = url;
+      if (anterior) URL.revokeObjectURL(anterior);
+    }
+
     async function atualizar() {
       try {
         var res = await fetch(base + '/api/qr', { cache: 'no-store' });
@@ -47,7 +59,7 @@
         status.className = '';
         if (dados.temQr) {
           img.style.display = 'block';
-          img.src = base + '/qr.png?t=' + Date.now();
+          await carregarQrPng();
           var hora = dados.atualizadoEm ? new Date(dados.atualizadoEm).toLocaleTimeString('pt-BR') : '';
           status.textContent = 'QR atualizado' + (hora ? ' às ' + hora : '') + ' — atualizo sozinho.';
         } else {

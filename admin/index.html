@@ -721,31 +721,44 @@
       const status = document.getElementById('wa-status');
       const badge = document.getElementById('wa-badge');
 
+      async function carregarQrPng() {
+        // Busca por fetch (passa pelo wrapper: API_BASE + ngrok-skip-browser-warning).
+        // <img src> direto não envia header e cai no interstitial do ngrok.
+        const res = await fetch('/qr.png?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('QR HTTP ' + res.status);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const anterior = img.dataset.objUrl;
+        img.src = url;
+        img.dataset.objUrl = url;
+        if (anterior) URL.revokeObjectURL(anterior);
+      }
+
       async function atualizarWhatsapp() {
         try {
           const res = await fetch('/api/qr', { cache: 'no-store' });
           const d = await res.json();
           if (d.conectado) {
             img.style.display = 'none';
-            badge.textContent = 'Conectado ✅';
+            badge.textContent = 'Conectado ✓';
             badge.className = 'badge bg-success';
-            status.textContent = 'WhatsApp conectado — o bot já atende.';
+            status.textContent = 'WhatsApp conectado - o bot já atende.';
             return;
           }
           badge.className = 'badge bg-warning text-dark';
           if (d.temQr) {
             img.style.display = 'block';
-            img.src = (window.__API_BASE__ || '') + '/qr.png?t=' + Date.now();
+            await carregarQrPng();
             badge.textContent = 'QR disponível';
-            status.textContent = 'Escaneie o QR com o WhatsApp do Igor — atualiza sozinho.';
+            status.textContent = 'Escaneie o QR com o WhatsApp do Igor - atualiza sozinho.';
           } else {
             img.style.display = 'none';
             badge.textContent = 'Aguardando QR';
-            status.textContent = 'Aguardando o WhatsApp gerar o QR…';
+            status.textContent = 'Aguardando o WhatsApp gerar o QR.';
           }
         } catch (err) {
           badge.className = 'badge bg-secondary';
-          status.textContent = 'Não consegui consultar o status. Tentando de novo…';
+          status.textContent = 'Não consegui consultar o status. Tentando de novo.';
         }
       }
 
